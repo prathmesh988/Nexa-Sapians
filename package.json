@@ -1,0 +1,26 @@
+{
+  "name": "nexa-sapiens-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs'); if(fs.existsSync('.next')) fs.rmSync('.next', {recursive:true, force:true}); console.log('Cleaned .next');\"",
+    "dev": "node init && npm run clean && next dev",
+    "build": "node init && npm run clean && next build",
+    "start": "node init && next start"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "next": "^15.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Local PP Mori font definitions */
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Medium.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Mori';
+  src: url('/fonts/PPMori-Extrabold.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'PP Mori', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f7f9fc;
+  color: #140018;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain Canvas Overlay */
+#grain-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transition: opacity 1.5s ease-out;
+}
+
+/* Subtle SVG Noise Filter Fallback */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Directional hover tile */
+.about-link {
+  position: relative;
+  transition: color 0.3s cubic-bezier(0.625, 0.05, 0, 1);
+}
+.about-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 0, 24, 0.05);
+  border-radius: 0.85rem;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s cubic-bezier(0.625, 0.05, 0, 1);
+  z-index: 0;
+}
+.about-link:hover::before {
+  transform: scaleY(1);
+}
+
+/* Logo marquee container */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Testimonial backdrop wave marquee */
+.marquee-wave-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-wave 45s linear infinite;
+}
+@keyframes marquee-wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Button 097 Magnetic Pill */
+.btn-pill {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.625, 0.05, 0, 1), box-shadow 0.3s ease;
+}
+.btn-pill:hover {
+  transform: scale(1.03);
+}
+
+/* Project card media wrapper */
+.project-card {
+  transition: transform 0.5s cubic-bezier(0.625, 0.05, 0, 1);
+}
+.project-card:hover .project-card-img {
+  transform: scale(1.04);
+}
+.project-card-img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f9fc;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9dbf6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #645d73;
+}
+

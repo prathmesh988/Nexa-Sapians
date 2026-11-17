@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #F1F4F8;
+  --surface: #FFFFFF;
+  --surface-2: #E6EBF3;
+  --fg: #0C1726;
+  --muted: #4A586B;
+  --line: #CCD5E2;
+  --accent: #2A3FE0;
+  --accent-fg: #FFFFFF;
+  --signal: #D9480F;
+  --grain: 0.08;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09101B;
+    --surface: #101A2A;
+    --surface-2: #16233A;
+    --fg: #E8EEF8;
+    --muted: #9AA9BF;
+    --line: #24344D;
+    --accent: #8499FF;
+    --accent-fg: #071027;
+    --signal: #FF8A4C;
+    --grain: 0.10;
+  }
+}
+
+[data-theme="dark"] {
+  --bg: #09101B;
+  --surface: #101A2A;
+  --surface-2: #16233A;
+  --fg: #E8EEF8;
+  --muted: #9AA9BF;
+  --line: #24344D;
+  --accent: #8499FF;
+  --accent-fg: #071027;
+  --signal: #FF8A4C;
+  --grain: 0.10;
+}
+
+[data-theme="light"] {
+  --bg: #F1F4F8;
+  --surface: #FFFFFF;
+  --surface-2: #E6EBF3;
+  --fg: #0C1726;
+  --muted: #4A586B;
+  --line: #CCD5E2;
+  --accent: #2A3FE0;
+  --accent-fg: #FFFFFF;
+  --signal: #D9480F;
+  --grain: 0.08;
+}
+
+/* Base resets & typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.15;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle persistent grain texture overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.7'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0; /* GSAP animates this to var(--grain) on load */
+}
+
+/* Fallback for reduced motion or when JS is disabled */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay {
+    opacity: var(--grain) !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.no-js .grain-overlay {
+  opacity: var(--grain);
+}
+
+/* Asymmetric editorial grid & layout containers */
+.site-container {
+  width: 100%;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Asymmetric Editorial Row: Narrow Label Column vs Wide Content */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 840px) {
+  .editorial-grid {
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle decorative backdrop watermarks matching Mammut template */
+.hero-watermark {
+  position: absolute;
+  top: -5%;
+  right: -5%;
+  width: 55%;
+  height: 110%;
+  pointer-events: none;
+  opacity: 0.12;
+  z-index: 0;
+  fill: currentColor;
+}
+
+/* Border line utility */
+.border-line {
+  border-color: var(--line);
+}
+
+/* Card surfaces */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.surface-2-card {
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+/* Custom interactive pill buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  padding: 0.75rem 1.35rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--fg);
+  font-weight: 500;
+  padding: 0.7rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  border: 1px solid var(--line);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-2);
+  border-color: var(--fg);
+}
+
+/* Tag / pill styles */
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.badge-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(217, 72, 15, 0.1);
+  color: var(--signal);
+  border: 1px solid rgba(217, 72, 15, 0.25);
+}
+
+/* Placeholder callout badge required by Section 3 */
+.placeholder-banner {
+  border-left: 3px solid var(--signal);
+  background-color: var(--surface-2);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--fg);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Accordion details styling */
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+/* Sample interface mockup frames */
+.mockup-window {
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(12, 23, 38, 0.05);
+}
+
+.mockup-header {
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
